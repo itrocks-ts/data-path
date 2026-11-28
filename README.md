@@ -25,7 +25,7 @@ const lists = dataPath('custom-lists', 'app/movie')
 ```
 
 `dataPath(...parts: string[]): string` resolves a path beneath the configured directory, without creating it.
-The default directory is `../data` relative to
+The package defaults to `./data` relative to
 [`appDir`](https://github.com/itrocks-ts/app-dir), independently of the process working directory.
 Like Node.js `path.resolve`, absolute parts replace earlier parts; validate untrusted path segments before calling.
 
@@ -35,7 +35,7 @@ The [it.rocks framework](https://github.com/itrocks-ts/framework) binds the top-
 with `local.yaml` taking precedence:
 
 ```yaml
-dataPath: ../data/
+dataPath: ./data
 ```
 
 Relative configured paths belong to the declaring YAML file; absolute paths are also supported.
@@ -54,7 +54,7 @@ const lists = dataPath('custom-lists', 'app/movie')
 // /srv/my-app/data/custom-lists/app/movie
 ```
 
-`setDataPath(path = '../data', base = appDir): void` changes the directory for subsequent calls.
+`setDataPath(path = './data', base = appDir): void` changes the directory for subsequent calls.
 Absolute paths are used directly; relative paths are resolved against `base`.
 Calling it without arguments restores the default.
 

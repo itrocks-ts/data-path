@@ -1,13 +1,13 @@
 # Data path configuration
 
-There are no injected dependencies. `appDir` supplies the default base directory.
+There are no injected dependencies. The package resolves its default `./data` directory against `appDir`.
 Directory creation is the responsibility of consuming code.
 
 ## Integration with the it.rocks framework
 
-The framework calls `setDataPath(configPath('dataPath', '../data'))` from its dependency binding phase.
-[`configPath`](https://github.com/itrocks-ts/config) resolves the configured path against its declaring YAML file;
-without a setting it uses `../data` relative to `appDir`.
+The framework supplies the path during dependency binding.
+[`configPath`](https://github.com/itrocks-ts/config) resolves the configured path against its declaring YAML file.
+The framework supplies `../data` relative to `appDir` when the setting is absent.
 
 ## Configuration outside the it.rocks framework
 
