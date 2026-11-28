@@ -5,9 +5,8 @@ Directory creation is the responsibility of consuming code.
 
 ## Integration with the it.rocks framework
 
-The framework supplies the path during dependency binding.
+The framework supplies the path during dependency binding when `dataPath` is configured.
 [`configPath`](https://github.com/itrocks-ts/config) resolves the configured path against its declaring YAML file.
-The framework supplies `../data` relative to `appDir` when the setting is absent.
 
 ## Configuration outside the it.rocks framework
 
